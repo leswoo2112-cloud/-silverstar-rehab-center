@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#10283d">
+  <title>실버스타의 재활센터 · SILVER REHAB LAB PRO</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <strong>실버스타의 재활센터</strong>
+      <small>SILVER REHAB LAB PRO</small>
+    </div>
+
+    <nav id="nav" aria-label="주 메뉴">
+      <button type="button" data-page="setup" aria-current="page">
+        측정 준비
+      </button>
+      <button type="button" data-page="capture">촬영·분석</button>
+      <button type="button" data-page="report">비교·리포트</button>
+      <button type="button" data-page="history">선수 기록</button>
+    </nav>
+  </aside>
+
+  <main>
+    <noscript>
+      촬영과 기록 저장을 사용하려면 브라우저에서 자바스크립트를 켜주세요.
+    </noscript>
+
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <!-- 측정 준비 -->
+    <section id="setup" aria-labelledby="setupTitle">
+      <h1 id="setupTitle">측정 준비</h1>
+
+      <article>
+        <h2>선수와 측정 조건</h2>
+
+        <div class="fields">
+          <label>
+            선수 이름 또는 별명
+            <input
+              id="athlete"
+              type="text"
+              maxlength="50"
+              list="athletes"
+              autocomplete="off"
+              placeholder="선수 이름 입력"
+              required
+            >
+            <datalist id="athletes"></datalist>
+          </label>
+
+          <label>
+            종목
+            <input
+              id="sport"
+              type="text"
+              maxlength="60"
+              placeholder="예: 바이애슬론"
+            >
+          </label>
+
+          <label>
+            측정일
+            <input id="date" type="date" required>
+          </label>
+
+          <label>
+            측정 부위
+            <select id="region">
+              <option value="ankle">발목 · 정강이 기울기</option>
+              <option value="knee">무릎 · 굽힘각</option>
+              <option value="trunk">허리·몸통 · 몸통 기울기</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="guide" class="guide" aria-live="polite"></p>
+
+        <div class="row">
+          <button type="button" class="primary" data-page="capture">
+            촬영·분석 열기
+          </button>
+          <button type="button" id="newRecord">새 측정 시작</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 촬영과 좌우 영상 분석 -->
+    <section id="capture" aria-labelledby="captureTitle" hidden>
+      <h1 id="captureTitle">촬영·분석</h1>
+
+      <article>
+        <h2>촬영 안내</h2>
+        <p id="captureGuide"></p>
+
+        <div class="row">
+          <label class="check">
+            <input id="bones" type="checkbox" checked>
+            관절선 표시
+          </label>
+
+          <label class="check">
+            <input id="trail" type="checkbox">
+            최근 움직임 궤적
+          </label>
+
+          <label>
+            재생 속도
+            <select id="speed">
+              <option value="1">1배</option>
+              <option value="0.5">0.5배</option>
+              <option value="0.25">0.25배</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <button type="button" id="syncPlay">좌우 함께 재생</button>
+          <button type="button" id="syncPause">함께 정지</button>
+          <button type="button" id="speak">촬영 안내 듣기</button>
+        </div>
+      </article>
+
+      <!-- app.js가 왼쪽·오른쪽 영상, 카메라 버튼, 그래프를 생성합니다. -->
+      <div id="panels" class="grid"></div>
+
+      <div class="row">
+        <button type="button" data-page="setup">측정 조건 확인</button>
+        <button type="button" class="primary" data-page="report">
+          비교·리포트 열기
+        </button>
+      </div>
+    </section>
+
+    <!-- 비교 결과와 선수 리포트 -->
+    <section id="report" aria-labelledby="reportTitle" hidden>
+      <h1 id="reportTitle">선수 움직임 리포트</h1>
+      <p id="identity"></p>
+
+      <article>
+        <h2 id="measureTitle">측정 결과</h2>
+        <div id="difference" class="metric"></div>
+        <p class="muted">
+          좌우 차이는 각 영상에서 관찰한 최대 각도의 차이입니다.
+        </p>
+      </article>
+
+      <div id="results" class="grid"></div>
+
+      <article class="no-print">
+        <h2>선수 기록과 지도 계획</h2>
+
+        <div class="fields">
+          <label>
+            선수가 느낀 통증 (0~10)
+            <input
+              id="pain"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="10"
+              step="1"
+              placeholder="0 = 통증 없음"
+            >
+          </label>
+
+          <label>
+            선수의 느낌
+            <textarea
+              id="feeling"
+              rows="3"
+              placeholder="어느 동작에서 좌우 차이를 느꼈나요?"
+            ></textarea>
+          </label>
+
+          <label>
+            지도자 관찰
+            <textarea
+              id="note"
+              rows="3"
+              placeholder="영상에서 관찰한 움직임을 기록하세요."
+            ></textarea>
+          </label>
+
+          <label>
+            다음 지도 계획
+            <textarea
+              id="plan"
+              rows="3"
+              placeholder="다음 측정에서 확인할 동작과 촬영 조건"
+            ></textarea>
+          </label>
+        </div>
+      </article>
+
+      <div id="printNotes"></div>
+
+      <p class="muted">
+        영상 각도는 카메라 위치와 촬영 방향의 영향을 받습니다.
+        측정 날짜별로 비교할 때는 촬영 조건을 맞춰주세요.
+      </p>
+
+      <div class="row no-print">
+        <button type="button" id="save" class="primary">
+          선수 기록 저장
+        </button>
+        <button type="button" id="print">인쇄 / PDF 저장</button>
+        <button type="button" data-page="capture">영상 다시 보기</button>
+      </div>
+    </section>
+
+    <!-- 기기에 저장된 기록 -->
+    <section id="history" aria-labelledby="historyTitle" hidden>
+      <h1 id="historyTitle">선수 기록</h1>
+
+      <article>
+        <label>
+          기록 검색
+          <input
+            id="search"
+            type="search"
+            placeholder="선수 이름, 종목 또는 측정 부위"
+            autocomplete="off"
+          >
+        </label>
+
+        <div class="row">
+          <button type="button" id="exportData">측정 기록 백업</button>
+
+          <label class="file-button">
+            백업 가져오기
+            <input
+              id="importData"
+              type="file"
+              accept=".json,application/json"
+            >
+          </label>
+        </div>
+
+        <small>
+          다른 기기로 옮길 때는 기록을 백업한 뒤 해당 기기에서 가져오세요.
+          원본 영상은 촬영 화면의 ‘원본 영상 저장’으로 따로 보관하세요.
+        </small>
+      </article>
+
+      <div id="records"></div>
+    </section>
+  </main>
+</body>
+</html>
