@@ -1,0 +1,603 @@
+/* SILVER REHAB LAB PRO — style.css */
+
+:root {
+  color-scheme: light;
+  --navy: #10283d;
+  --ink: #183344;
+  --muted: #526b76;
+  --teal: #08796f;
+  --teal-dark: #056157;
+  --teal-light: #eaf6f3;
+  --orange: #ad541a;
+  --line: #d5e1e3;
+  --paper: #ffffff;
+  --background: #f2f6f6;
+  --sidebar-width: 216px;
+  --radius: 14px;
+
+  font-family: "Inter", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 9px 14px;
+  border: 1px solid #bdced1;
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button.primary {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.file-button:focus-within {
+  outline: 3px solid #2679b2;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  button:not(:disabled):hover,
+  .file-button:hover {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+
+  button.primary:not(:disabled):hover {
+    border-color: var(--teal-dark);
+    background: var(--teal-dark);
+    color: white;
+  }
+}
+
+/* 노트북 사이드바 */
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 5;
+  width: var(--sidebar-width);
+  padding: 32px 16px;
+  overflow-y: auto;
+  background: var(--navy);
+  color: white;
+}
+
+.brand {
+  padding: 0 6px;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  margin-bottom: 4px;
+  font-size: 20px;
+  letter-spacing: -0.05em;
+}
+
+.brand small {
+  color: #a4cdd0;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+#nav {
+  display: grid;
+  gap: 6px;
+  margin-top: 32px;
+}
+
+#nav button {
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+  color: #deeaed;
+  text-align: left;
+}
+
+#nav button.active {
+  background: var(--teal);
+  color: white;
+}
+
+@media (hover: hover) {
+  #nav button:not(.active):hover {
+    background: #203c50;
+  }
+}
+
+/* 공통 레이아웃 */
+
+main {
+  max-width: 1640px;
+  margin-left: var(--sidebar-width);
+  padding: 30px clamp(18px, 3.5vw, 56px) 64px;
+}
+
+main > section {
+  min-width: 0;
+}
+
+h1,
+h2,
+p {
+  overflow-wrap: break-word;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 21px;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+
+p {
+  margin: 8px 0 14px;
+}
+
+small,
+.muted {
+  color: var(--muted);
+}
+
+small {
+  display: block;
+  font-size: 14px;
+}
+
+article {
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.grid,
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid {
+  align-items: start;
+  margin: 14px 0;
+}
+
+.grid > article {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+/* 선수 정보와 메모 입력 */
+
+.fields > label,
+#history article > label {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+input:not([type="checkbox"]):not([type="range"]):not([type="file"]),
+select,
+textarea {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 11px;
+  border: 1px solid #b7c9ce;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #657b84;
+}
+
+textarea {
+  min-height: 92px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.row select {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+}
+
+.row > select {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding-right: 8px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.file-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.file-button input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.guide,
+#captureGuide {
+  padding: 12px 14px;
+  border-left: 3px solid var(--teal);
+  border-radius: 4px;
+  background: var(--teal-light);
+  color: #214e49;
+}
+
+.guide {
+  margin-top: 18px;
+}
+
+.guide:empty,
+#captureGuide:empty,
+#status:empty {
+  display: none;
+}
+
+#status {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 1px solid #d8c89d;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #664a13;
+}
+
+/* 영상과 관절점 입력 레이어 */
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #10232e;
+  color: #c9d9df;
+}
+
+.stage > span {
+  padding: 12px;
+  text-align: center;
+}
+
+.stage video,
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.stage video {
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+}
+
+.stage canvas {
+  z-index: 1;
+  touch-action: manipulation;
+}
+
+.seek {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--teal);
+}
+
+output {
+  min-width: 5em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-msg {
+  min-height: 24px;
+  margin: 4px 0;
+  color: #715020;
+  font-size: 14px;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: 145px;
+}
+
+#panels .chart {
+  cursor: pointer;
+}
+
+#panels > article:first-child,
+#results > article:first-child {
+  border-top: 3px solid var(--teal);
+}
+
+#panels > article:nth-child(2),
+#results > article:nth-child(2) {
+  border-top: 3px solid var(--orange);
+}
+
+/* 측정 결과와 기록 */
+
+#identity {
+  margin-top: -8px;
+  color: var(--muted);
+}
+
+.metric {
+  margin: 4px 0 8px;
+  color: var(--teal-dark);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 750;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  margin-top: 12px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #edf2f3;
+}
+
+#printNotes {
+  display: none;
+}
+
+.print-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#records > article h2 {
+  margin-bottom: 4px;
+}
+
+/* 아이패드와 좁은 노트북에서는 메뉴를 위로 이동 */
+
+@media screen and (max-width: 1100px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    padding: max(12px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-right))
+      10px
+      max(16px, env(safe-area-inset-left));
+  }
+
+  .brand strong {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  #nav {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+    overflow-x: auto;
+  }
+
+  #nav button {
+    flex: 0 0 auto;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  main {
+    margin-left: 0;
+    padding: 22px
+      max(16px, env(safe-area-inset-right))
+      max(40px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
+  }
+}
+
+/* 폰과 아이패드 분할 화면 */
+
+@media screen and (max-width: 720px) {
+  .grid,
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main {
+    padding-top: 16px;
+  }
+
+  h1 {
+    margin-bottom: 14px;
+  }
+
+  article {
+    padding: 15px;
+  }
+
+  #nav button {
+    padding-inline: 11px;
+    font-size: 15px;
+  }
+
+  #panels .row > button,
+  #panels .row > .file-button {
+    flex: 1 1 110px;
+  }
+}
+
+/* 인쇄와 PDF에서는 리포트, 사진, 작성한 메모만 출력 */
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  body {
+    background: white;
+    color: #172a34;
+    font-size: 11pt;
+  }
+
+  .sidebar,
+  #status,
+  noscript,
+  .no-print,
+  main > section {
+    display: none !important;
+  }
+
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  main > section#report {
+    display: block !important;
+  }
+
+  #report .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8mm;
+  }
+
+  #report article {
+    padding: 4mm;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  #printNotes {
+    display: block;
+    margin: 5mm 0;
+  }
+
+  .print-note {
+    margin: 2mm 0;
+  }
+
+  .photo {
+    max-height: 50mm;
+  }
+}
